@@ -64,6 +64,9 @@ export const getPlace = cache(async (): Promise<{ city: string; district: string
 	return me ? { city: me.city, district: me.district } : { city: defaultCity(), district: '' };
 });
 
+/** Vrai dans l'application Android : inutile d'y proposer de la télécharger. */
+export const inApp = async () => /TTcomApp/.test((await headers()).get('user-agent') ?? '');
+
 /** Nom simple de l'appareil : « Android, Chrome ». */
 export function deviceName(agent: string): string {
 	const find = (list: [RegExp, string][]) => list.find(([re]) => re.test(agent))?.[1];

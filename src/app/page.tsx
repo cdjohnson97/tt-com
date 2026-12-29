@@ -11,7 +11,7 @@ import { getDb } from '@/lib/server/db';
 import { categoriesOf, lists } from '@/lib/server/lists';
 import { openPromos } from '@/lib/server/promos';
 import { searchOffers } from '@/lib/server/search';
-import { getPlace } from '@/lib/server/session';
+import { getPlace, inApp } from '@/lib/server/session';
 
 const TRY = [['Ménage', '?q=ménage'], ['Plombier', '?q=plombier'], ['Coiffure', '?q=coiffure'], ['Transport', '?q=transport'], ['Emploi CDI', '?type=cdi']];
 /** La carte à côté du titre : des exemples, qui ouvrent les vraies offres du même genre. */
@@ -57,6 +57,7 @@ export default async function Home() {
 				</aside>
 			</div></div>
 			<main className="page wrap">
+				{!(await inApp()) && <div className="card between get-app"><Icon name="mobile" /><div><b>TT.com sur Android</b><span className="small soft">L'application, à installer sur votre téléphone</span></div><Link className="btn" href="/application">Télécharger</Link></div>}
 				<section className="stack">
 					<div className="between"><h2>De quoi avez-vous besoin ?</h2><Link className="link" href="/categories">Tout voir</Link></div>
 					<div className="cats">

@@ -11,6 +11,7 @@ docs/plan-technique/
 docs/*.pdf
 mobile/dist/
 *.apk
+!public/tt-com.apk
 test-results/
 playwright-report/
 .env

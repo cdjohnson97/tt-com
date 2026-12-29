@@ -13,7 +13,7 @@ import { businessOf } from '@/lib/server/businesses';
 import { toReview } from '@/lib/server/admin';
 import { getDb } from '@/lib/server/db';
 import { openReportCount } from '@/lib/server/reports';
-import { getAdmin, getCandidate, requireUser } from '@/lib/server/session';
+import { getAdmin, getCandidate, requireUser, inApp } from '@/lib/server/session';
 export const metadata: Metadata = { title: 'Mon profil' };
 export default async function Profile() {
 	const me = await requireUser('/profil');
@@ -33,6 +33,7 @@ export default async function Profile() {
 					{ href: '/profil/modifier', icon: 'settings', label: 'Modifier mon profil' },
 					{ href: '/profil/securite', icon: 'shield', label: 'Code secret et appareils' },
 					{ href: `/personnes/${me.id}`, icon: 'person', label: 'Voir mon profil public' },
+					...((await inApp()) ? [] : [{ href: '/application', icon: 'mobile', label: 'Application Android' }]),
 					...(candidate ? [{ href: '/admin', icon: 'verified', label: 'Administration', extra: waiting > 0 && <span className="badge">{waiting}<span className="sr"> à traiter</span></span> }] : [])
 				]} />
 				{process.env.NODE_ENV === 'development' && !admin && <form action={becomeAdmin}><button className="btn full">Essayer l'administration (sur cet ordinateur seulement)</button></form>}

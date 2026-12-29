@@ -32,6 +32,7 @@ Pour essayer une discussion à deux, ouvrez une seconde fenêtre en navigation p
 
 - Sans réglage, elle ouvre le site de cet ordinateur. Il faut le même Wi-Fi et `next dev -p 5180` lancé. Si l'adresse de l'ordinateur change, refaire l'APK.
 - Site d'essai en ligne : `TT_APP_URL=https://tt-com-tq32.onrender.com pnpm android`.
+- Avec une adresse `https`, l'APK est aussi copié dans `public/tt-com.apk` : le site le propose sur `/application` après envoi du code.
 - C'est une version d'essai, signée avec la clé de développement. Le Play Store demande une version signée avec votre propre clé.
 - L'animation du logo est dans l'application (`mobile/www/lancement.html`) : elle démarre sans attendre le site. Après 90 secondes sans réponse, un message s'affiche.
 - Dans l'application, pas encore de notifications (il faut Firebase), et l'appareil photo ne s'ouvre que si le site est en `https`.

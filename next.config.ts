@@ -24,6 +24,7 @@ const config: NextConfig = {
 				{ key: 'Referrer-Policy', value: 'same-origin' }
 			]
 		},
+		{ source: '/tt-com.apk', headers: [{ key: 'Content-Type', value: 'application/vnd.android.package-archive' }, { key: 'Cache-Control', value: 'no-cache' }] },
 		{ source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] }
 	]
 };

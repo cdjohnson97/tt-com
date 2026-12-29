@@ -31,4 +31,6 @@ execFileSync(process.execPath, ['node_modules/@capacitor/cli/bin/capacitor', 'sy
 const gradle = process.platform === 'win32' ? '.\\gradlew.bat' : './gradlew';
 execFileSync(gradle, ['assembleDebug', '--console=plain'], { cwd: 'android', env, stdio: 'inherit', shell: process.platform === 'win32' });
 copyFileSync('android/app/build/outputs/apk/debug/app-debug.apk', 'TT.com-essai.apk');
+// Celle que le site propose sur /application.
+if (!trial) copyFileSync('TT.com-essai.apk', 'public/tt-com.apk');
 console.log(`\n${resolve('TT.com-essai.apk')}\nouvre ${url}`);
