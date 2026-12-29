@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pas de connexion · TT.com</title>
+<style>body{margin:0;padding:48px 16px;max-width:448px;margin-inline:auto;background:#f3f7fd;color:#0b1f44;font:16px/24px system-ui,sans-serif}h1{font-size:20px;line-height:26px}a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;background:#fdb600;color:#0b1f44;font-weight:700;text-decoration:none}section{margin-top:32px}article{margin-top:12px;padding:16px;border:1px solid #d8e2f1;border-radius:18px;background:#fff}b{display:block;margin:8px 0;font:700 32px/40px ui-monospace,monospace;letter-spacing:6px;color:#004c9b}small{color:#47566f}svg{display:block;width:min(100%,260px);margin:8px auto}b{text-align:center}html.d{color-scheme:dark}.d body{background:#0a1424;color:#eaf1fc}.d article{background:#132036;border-color:#2a3b57}.d b{color:#8fc1ff}.d small{color:#b3c1d7}.d article svg{background:#fff}</style><script>try{var t=localStorage.getItem('tt-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.className='d'}catch(e){}</script></head>
+<body><h1>Vous êtes hors connexion</h1><p>TT.com a besoin d'internet pour afficher les offres. Vérifiez vos données mobiles, puis réessayez.</p><a href="">Réessayer</a><section id="codes" hidden><h1>Vos codes</h1></section>
+<script>
+try {
+	const box = document.getElementById('codes');
+	for (const c of JSON.parse(localStorage.getItem('tt-codes') || '[]')) {
+		if (c.expires <= Date.now()) continue;
+		const card = document.createElement('article');
+		for (const [tag, text] of [['span', c.service + ' : ' + c.price], ['b', c.code], ['small', c.business + '. Valable jusqu’au ' + c.until + '.']]) { const e = document.createElement(tag); e.textContent = text; card.append(e); }
+		if (c.qr) {
+			const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+			svg.setAttribute('viewBox', '0 0 ' + c.qr.size + ' ' + c.qr.size);
+			svg.setAttribute('shape-rendering', 'crispEdges');
+			svg.setAttribute('role', 'img');
+			svg.setAttribute('aria-label', 'QR code à faire scanner');
+			path.setAttribute('d', c.qr.path);
+			svg.append(path);
+			card.children[1].before(svg);
+		}
+		box.append(card);
+		box.hidden = false;
+	}
+} catch { /* aucun code gardé */ }
+</script></body></html>

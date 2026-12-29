@@ -1,0 +1,31 @@
+# Essai gratuit chez Render. Limites : le site s'endort après 15 minutes sans visite,
+# et la base expire 30 jours après sa création. Pour l'ouverture au public : render.yaml.
+services:
+  - type: web
+    name: tt-com
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm build
+    startCommand: node node_modules/next/dist/bin/next start
+    healthCheckPath: /sante
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tt-com-base
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SITE_ESSAI
+        value: "1"
+      - key: CODES_A_L_ECRAN
+        value: "1"
+      - key: PHOTOS_EN_BASE
+        value: "1"
+databases:
+  - name: tt-com-base
+    region: frankfurt
+    plan: free
+    ipAllowList: []

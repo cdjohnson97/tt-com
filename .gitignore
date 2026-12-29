@@ -1,0 +1,18 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+data/
+.claude/
+# Gardés sur l'ordinateur : ancien essai et documents internes.
+ancienne-version-svelte/
+docs/superpowers/
+docs/plan-technique/
+docs/*.pdf
+mobile/dist/
+*.apk
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example

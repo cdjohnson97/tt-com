@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr" class="lancement"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>TT.com</title>
+<style>
+/* Le logo et son animation viennent du site : « pnpm android » les copie ici. */
+@font-face { font-family: 'Archivo Titre'; font-weight: 600 900; src: url('archivo-titre.woff2') format('woff2'); }
+:root { --card: #fff; --primary: #004c9b; --accent: __ACCENT__; --soft: #44546f; --title: 'Archivo Titre', system-ui, sans-serif; }
+[data-theme='dark'] { --card: #132036; --primary: #8fc1ff; --accent: __ACCENT_DARK__; --soft: #b4c3da; }
+body { margin: 0; background: var(--card); }
+p { margin: 0; }
+__CSS__
+.splash i { font-style: normal; color: var(--accent); }
+/* L'application le retire quand le site est prêt. */
+.lancement .splash { animation: none; }
+.wait { position: fixed; inset: auto 24px calc(48px + env(safe-area-inset-bottom)); z-index: 101; text-align: center; font: 16px/24px system-ui, sans-serif; color: var(--soft); animation: apparait 400ms ease-out 4500ms both; }
+@keyframes apparait { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .splash *, .wait { animation: none !important; } }
+</style></head>
+<body><script>
+var m = matchMedia('(prefers-color-scheme: dark)');
+document.documentElement.dataset.theme = m.matches ? 'dark' : 'light';
+</script><div class="splash"><div>__LOGO__</div><p>TT<i>.com</i></p></div><p class="wait">Connexion à TT.com…</p></body></html>

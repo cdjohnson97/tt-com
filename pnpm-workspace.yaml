@@ -1,0 +1,2 @@
+# Chemins courts : sous Windows, la disposition par défaut peut dépasser 260 caractères.
+nodeLinker: hoisted

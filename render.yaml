@@ -1,0 +1,49 @@
+# Installation chez Render, prête mais pas encore lancée. Voir docs/mise-en-ligne.md.
+services:
+  - type: web
+    name: tt-com
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /sante
+    disk:
+      name: photos
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tt-com-base
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: UPLOADS_DIR
+        value: /var/data/photos
+      - key: CODES_PAR_JOUR
+        value: "500"
+      # À remplir dans le tableau de bord, jamais dans ce fichier.
+      - key: ADMIN_PHONES
+        sync: false
+      - key: CONTACT
+        sync: false
+      - key: WHATSAPP_URL
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_TEMPLATE
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+databases:
+  - name: tt-com-base
+    region: frankfurt
+    plan: basic-256mb
+    ipAllowList: []
